@@ -188,7 +188,7 @@ public interface IPluginHost
     /// device has no haptic motor or no device is connected. The host stops a running effect when
     /// the user lifts a finger from a touch button that has vibration enabled. The call does not
     /// block and does not depend on the user's vibration settings for touches. Safe to call from
-    /// any thread. Added in SDK 1.39; on an older 1.x host the call throws
+    /// any thread. Added in SDK 1.38; on an older 1.x host the call throws
     /// <see cref="MissingMethodException"/>.
     /// </summary>
     bool Vibrate(HapticPattern pattern);

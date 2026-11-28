@@ -3,7 +3,7 @@ namespace LoupixDeck.PluginSdk;
 /// <summary>
 /// Haptic effect a plugin can play on the active device through
 /// <see cref="IPluginHost.Vibrate"/>. The host maps each value to an effect of the device's
-/// haptic motor, so a plugin never sends raw effect ids. Added in SDK 1.39.
+/// haptic motor, so a plugin never sends raw effect ids. Added in SDK 1.38.
 /// </summary>
 public enum HapticPattern
 {
