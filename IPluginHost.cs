@@ -181,6 +181,18 @@ public interface IPluginHost
     void RequestMenuRefresh();
 
     /// <summary>
+    /// Asks the host to rebuild this plugin's settings page from
+    /// <see cref="IPluginSettingsPage.SettingsSchema"/> and
+    /// <see cref="IPluginSettingsPage.SettingsActions"/>, because what they show has changed
+    /// while the page may be open — for example a service the plugin manages stopped, or an
+    /// account logged out. The host rebuilds the page only when it is open and the user has no
+    /// unsaved edits on it. Calls in quick succession are merged into one rebuild. Safe to call
+    /// from any thread. Added in SDK 1.39; on an older 1.x host the call throws
+    /// <see cref="MissingMethodException"/>.
+    /// </summary>
+    void RequestSettingsRefresh();
+
+    /// <summary>
     /// Plays <paramref name="pattern"/> on the haptic motor of a device, for example to confirm
     /// that a long press ran a different action than a tap, or to signal an alarm. While a command
     /// runs because of a button press, the device the button is on vibrates; a call from the
