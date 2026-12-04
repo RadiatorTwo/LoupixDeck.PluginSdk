@@ -192,4 +192,11 @@ public interface IPluginHost
     /// <see cref="MissingMethodException"/>.
     /// </summary>
     bool Vibrate(HapticPattern pattern);
+
+    /// <summary>
+    /// Keyboard and mouse output through the host's input path, for example to send a shortcut
+    /// to the focused application or type text. See <see cref="IPluginInput"/>. Added in SDK
+    /// 1.39; on an older 1.x host reading the property throws <see cref="MissingMethodException"/>.
+    /// </summary>
+    IPluginInput Input { get; }
 }
