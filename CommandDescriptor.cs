@@ -14,6 +14,17 @@ public sealed class CommandParameter(string name, Type parameterType)
     /// Additive since SDK 1.17.0 — plugins built against an earlier SDK simply leave it null.
     /// </summary>
     public string? DefaultValue { get; init; }
+
+    /// <summary>
+    /// When true the parameter holds a form the command describes itself: the host asks the
+    /// command, which must implement <see cref="IParameterFormCommand"/>, for the form's fields and
+    /// shows them in place of a text box. The parameter's value is a JSON object that maps each
+    /// field name to its value as a string, e.g. <c>{"scene":"Intro","fade":"true"}</c>; read it
+    /// with <see cref="ParameterFormValues.Parse"/>. An empty value means no field is set yet.
+    /// <para>Added in SDK 1.39. An older host shows the JSON in a plain text box, which still keeps
+    /// and passes the value unchanged.</para>
+    /// </summary>
+    public bool IsForm { get; init; }
 }
 
 /// <summary>

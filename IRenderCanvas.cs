@@ -130,6 +130,8 @@ public interface IRenderCanvas
     /// <summary>
     /// Decodes <paramref name="imageBytes"/> (PNG or any host-decodable format) and blits it
     /// aspect-fit into the given box. The escape hatch for fully custom plugin-rasterized content.
+    /// Since SDK 1.39.0 the host also renders SVG documents; an older host draws nothing for them,
+    /// so check <see cref="SdkInfo.Version"/> before passing SVG bytes.
     /// Repeated calls with the <b>same</b> byte array instance reuse a cached decode (so a plugin
     /// holding a static image does not pay the decode cost every frame).
     /// </summary>

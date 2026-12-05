@@ -21,4 +21,12 @@ public sealed class PluginSettingDescriptor
 
     /// <summary>Value used when the key is absent from the settings store.</summary>
     public object? DefaultValue { get; init; }
+
+    /// <summary>
+    /// Only for <see cref="PluginSettingKind.Heading"/>: a marker the host draws in the card's
+    /// title line, e.g. whether the thing the card stands for is running. Change it by
+    /// returning a new schema and calling <see cref="IPluginHost.RequestSettingsRefresh"/>.
+    /// Added in SDK 1.39; an older host shows no marker.
+    /// </summary>
+    public PluginSettingStatus Status { get; init; } = PluginSettingStatus.None;
 }
