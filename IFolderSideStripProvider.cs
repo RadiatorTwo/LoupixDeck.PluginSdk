@@ -18,6 +18,8 @@ namespace LoupixDeck.PluginSdk;
 /// <item>Taps and vertical swipes on the strip go to <see cref="ISideStripSession.OnStripTapped"/>
 /// and <see cref="ISideStripSession.OnStripSwiped"/>; the host never pages rotary pages while a
 /// folder is open.</item>
+/// <item>A session that also implements <see cref="ISideStripTouchHandler"/> follows a finger along
+/// the strip (SDK 1.40.0).</item>
 /// <item><see cref="ISideStripSession.StripChanged"/> repaints the strip.</item>
 /// </list>
 ///

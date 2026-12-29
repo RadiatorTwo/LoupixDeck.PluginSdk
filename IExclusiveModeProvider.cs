@@ -132,4 +132,22 @@ public interface IExclusiveModeProvider
     /// </summary>
     /// <remarks>Added in SDK 1.32.0. An older host never calls it.</remarks>
     bool OnWheelSwiped(WheelSwipeDirection direction) => false;
+
+    /// <summary>
+    /// A touch frame on a side display strip while this provider owns the strips
+    /// (<see cref="ExclusiveControlScope.SideDisplays"/>). Return <c>true</c> for a
+    /// <see cref="StripTouchPhase.Start"/> or <see cref="StripTouchPhase.Move"/> frame to claim the touch
+    /// from that frame on: the host then raises no <see cref="OnTouchPressed"/> for it, keeps delivering
+    /// its frames when the finger slides off the strip, and presses no key the finger slides onto. The
+    /// default returns <c>false</c>, so a strip touch still arrives as <see cref="OnTouchPressed"/>.
+    /// </summary>
+    /// <remarks>
+    /// <para>Every touch that was offered with <see cref="StripTouchPhase.Start"/> ends with exactly one
+    /// <see cref="StripTouchPhase.End"/> or <see cref="StripTouchPhase.Cancel"/> while the provider stays
+    /// active; when the provider is released, <see cref="OnExit"/> ends every touch and no frame
+    /// follows it. The host follows one touch per strip. See <see cref="ISideStripTouchHandler"/> for
+    /// the coordinate space and the threads the frames arrive on.</para>
+    /// <para>Added in SDK 1.40.0. An older host never calls it.</para>
+    /// </remarks>
+    bool OnStripTouch(StripTouch touch) => false;
 }
