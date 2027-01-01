@@ -87,4 +87,12 @@ public abstract class LoupixPlugin
     /// </summary>
     public virtual IEnumerable<IScreensaverProvider> GetScreensaverProviders() =>
         Array.Empty<IScreensaverProvider>();
+
+    /// <summary>
+    /// Returns the wallpaper providers this plugin contributes (animated page backgrounds a user can
+    /// select in a page's wallpaper settings). The host collects these after <see cref="Initialize"/>,
+    /// alongside <see cref="GetCommands"/>. Defaults to none. Added in SDK 1.41.
+    /// </summary>
+    public virtual IEnumerable<IWallpaperProvider> GetWallpaperProviders() =>
+        Array.Empty<IWallpaperProvider>();
 }
