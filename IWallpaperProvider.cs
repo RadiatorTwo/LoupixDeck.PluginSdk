@@ -6,7 +6,8 @@ namespace LoupixDeck.PluginSdk;
 /// work as usual.
 ///
 /// The provider itself is a stateless descriptor + factory. The host calls <see cref="CreateRenderer"/>
-/// once per device and display size, so two decks showing the same wallpaper have a renderer each.
+/// every time it starts the wallpaper: per device and display size, so two decks showing the same
+/// wallpaper have a renderer each, and again when the user comes back to the page.
 ///
 /// The frames come from an ordinary <see cref="IFullDisplayRenderer"/>, so one scene can serve as a
 /// wallpaper and as a screensaver (<see cref="IScreensaverProvider"/>). The host treats it differently
